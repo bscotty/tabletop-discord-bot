@@ -1,5 +1,6 @@
 import {BaseInteraction} from "discord.js";
 import SlashCommand from "../slashCommand";
+import {LancerButton} from "../../lancer/lancerButton";
 import Config from "../../config/config";
 
 export interface CommandDispatcher {
@@ -9,7 +10,8 @@ export interface CommandDispatcher {
 export class CommandDispatcherImpl implements CommandDispatcher {
     constructor(
         private readonly config: Config,
-        private readonly commands: SlashCommand[]
+        private readonly commands: SlashCommand[],
+        private readonly lancerButton: LancerButton
     ) {
     }
 
@@ -36,6 +38,8 @@ export class CommandDispatcherImpl implements CommandDispatcher {
                     console.error(`Error responding to autocomplete command`, e)
                 }
             }
+        } else if (interaction.isButton()) {
+            await this.lancerButton.respond(interaction)
         } else {
             console.error(`Got unexpected interaction ${interaction}`)
         }
